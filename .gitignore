@@ -29,3 +29,6 @@ Thumbs.db
 # IDE / editor folders
 .vscode/
 .idea/
+
+# Docker image exports
+*.tar
