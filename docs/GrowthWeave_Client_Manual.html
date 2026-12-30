@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowthWeave — Client Overview Manual</title>
+  <style>
+    :root {
+      --blue: #1d4ed8;
+      --teal: #0d9488;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--slate-900);
+      background: #fff;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+    .cover {
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 36px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #f0fdfa 100%);
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+    }
+    h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 19px;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--slate-200);
+      color: var(--blue);
+    }
+    h3 { font-size: 15px; margin: 16px 0 6px; }
+    p { margin: 6px 0; color: var(--slate-700); }
+    .meta { font-size: 12px; color: var(--slate-500); margin-top: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #dbeafe;
+      color: var(--blue);
+      margin-right: 6px;
+    }
+    .badge-teal { background: #ccfbf1; color: #0f766e; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th { background: var(--slate-50); font-weight: 700; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .card {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+    }
+    ul { margin: 6px 0; padding-left: 18px; color: var(--slate-700); }
+    li { margin: 4px 0; }
+    .note {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    .print-bar {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+    .print-btn {
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    @media print {
+      .print-bar { display: none; }
+      .page { padding: 16px; max-width: 100%; }
+      .cover { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .page { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="print-bar">
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <div class="cover">
+      <div class="brand">
+        <span class="brand-dot">GW</span>
+        <span>Growth<span style="color:#0d9488;">Weave</span></span>
+      </div>
+      <h1>Platform Overview &amp; Client Manual</h1>
+      <p>Education, College Discovery, Assessments &amp; Career Management Ecosystem — built for Assam, Northeast India, and national institutions.</p>
+      <div style="margin-top:12px;">
+        <span class="badge">Client-Facing Prototype</span>
+        <span class="badge badge-teal">Production-Ready Frontend</span>
+        <span class="badge">Developed by Aajori Private Limited</span>
+      </div>
+      <p class="meta">Version 1.0 · December 2026 · Use <strong>Print → Save as PDF</strong> to export this manual.</p>
+    </div>
+
+    <h2>1. Product Vision</h2>
+    <p><strong>GrowthWeave</strong> unifies four connected stakeholders into one centralized, mobile-friendly digital ecosystem:</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Students</h3>
+        <p>Discover verified colleges, compare fees and placements, take timed online assessments, apply to jobs, and track interview progress.</p>
+      </div>
+      <div class="card">
+        <h3>2. Colleges &amp; Institutions</h3>
+        <p>Manage institutional profiles, departments, student directories, question banks, scheduled exams, AI-assisted question drafts, and placements.</p>
+      </div>
+      <div class="card">
+        <h3>3. Companies &amp; Recruiters</h3>
+        <p>Publish job openings with eligibility criteria, screen applicants, shortlist candidates across hiring stages, and review skill-match insights.</p>
+      </div>
+      <div class="card">
+        <h3>4. Platform Administrators</h3>
+        <p>Verify colleges and employers, govern users and role-based access (RBAC), manage taxonomy categories, and track platform analytics.</p>
+      </div>
+    </div>
+
+    <h2>2. Dedicated Authentication Architecture</h2>
+    <p>To follow production security and UX standards, each stakeholder role has its own dedicated sign-in URL instead of exposing administrative access inside a shared public form:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Portal</th>
+          <th>Dedicated Login Route</th>
+          <th>Workspace Route</th>
+          <th>Visibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Student Portal</td><td><code>/auth/login</code></td><td><code>/student</code></td><td>Public</td></tr>
+        <tr><td>College Partner Portal</td><td><code>/auth/college/login</code></td><td><code>/college</code></td><td>Partner link</td></tr>
+        <tr><td>Employer / Recruiter Portal</td><td><code>/auth/recruiter/login</code></td><td><code>/recruiter</code></td><td>Partner link</td></tr>
+        <tr><td>Platform Admin Console</td><td><code>/auth/admin/login</code></td><td><code>/admin</code></td><td>Internal URL only</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Complete Feature &amp; Route Map (39 Routes)</h2>
+    <table>
+      <thead>
+        <tr><th>Module</th><th>Key Screens</th><th>Core Capabilities</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Public Discovery</strong></td>
+          <td><code>/</code>, <code>/colleges</code>, <code>/colleges/[id]</code>, <code>/jobs</code>, <code>/jobs/[id]</code></td>
+          <td>CollegeDunia-style light discovery homepage, search &amp; filters by state/district/type/course, saved colleges, counselling request dialog, public job board.</td>
+        </tr>
+        <tr>
+          <td><strong>Student Portal</strong></td>
+          <td><code>/student</code>, <code>/profile</code>, <code>/colleges</code>, <code>/assessments</code>, <code>/assessments/[id]</code>, <code>/jobs</code>, <code>/applications</code>, <code>/ai-guidance</code></td>
+          <td>Dashboard KPIs &amp; charts, profile &amp; skills management, interactive MCQ exam runner (timer, palette, flag for review, instant grading), job applications &amp; tracking, sample AI career guidance.</td>
+        </tr>
+        <tr>
+          <td><strong>College Portal</strong></td>
+          <td><code>/college</code>, <code>/institution</code>, <code>/students</code>, <code>/question-bank</code>, <code>/assessments</code>, <code>/ai-assessment</code>, <code>/placements</code></td>
+          <td>Overview KPIs, placement charts, student directory, MCQ create/approve/delete bank, assessment scheduling, human-in-the-loop AI question drafting, placement stats.</td>
+        </tr>
+        <tr>
+          <td><strong>Recruiter Portal</strong></td>
+          <td><code>/recruiter</code>, <code>/company</code>, <code>/jobs</code>, <code>/applicants</code>, <code>/ai-matching</code></td>
+          <td>Hiring metrics, company profile, job posting lifecycle, applicant stage/shortlist tracking, simulated candidate-job matching preview.</td>
+        </tr>
+        <tr>
+          <td><strong>Super Admin</strong></td>
+          <td><code>/admin</code>, <code>/users</code>, <code>/verification</code>, <code>/categories</code>, <code>/access</code>, <code>/analytics</code>, <code>/settings</code></td>
+          <td>Approve/reject colleges &amp; companies, unified user directory, RBAC preview, taxonomy management, ecosystem analytics, branding &amp; system settings.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Technical Architecture &amp; Production Transition</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Current Prototype Stack</h3>
+        <ul>
+          <li><strong>Next.js 15</strong> (App Router) + React 19 + TypeScript</li>
+          <li><strong>Tailwind CSS</strong> + shadcn/ui + Lucide Icons</li>
+          <li><strong>Recharts</strong> analytics + <strong>React Hook Form + Zod</strong></li>
+          <li><strong>Docker + Nginx</strong> reverse proxy (multi-stage non-root build)</li>
+          <li>Typed REST contract in <code>src/services/endpoints.ts</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Planned Production Backend</h3>
+        <ul>
+          <li><strong>Django + Django REST Framework</strong> (<code>/api/v1/</code>)</li>
+          <li><strong>PostgreSQL 16</strong> relational database</li>
+          <li><strong>Redis 7 + Celery</strong> caching &amp; background jobs</li>
+          <li><strong>JWT Auth + RBAC</strong> enforced server-side</li>
+          <li>Isolated AI service layer behind async endpoints</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Minimal-Change Backend Cutover:</strong> Every API route contract is already declared in <code>frontend/src/services/endpoints.ts</code>. Once the Django API is deployed behind Nginx at <code>/api/v1/</code>, switching <code>NEXT_PUBLIC_USE_MOCK_DATA=false</code> connects the frontend without rewriting pages or components.
+    </div>
+
+    <h2>5. Prototype Scope Notice</h2>
+    <p>All records shown in the current prototype are illustrative sample datasets persisted locally in browser storage (<code>growthweave_demo_v1</code>). Production authentication, real exam submissions, database storage, email/SMS notifications, and live AI model inference are part of the production build phase.</p>
+    <p class="meta">© 2026 Aajori Private Limited · GrowthWeave Education &amp; Career Management Platform</p>
+  </div>
+</body>
+</html>

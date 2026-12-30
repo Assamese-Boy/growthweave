@@ -1,0 +1,84 @@
+# ==============================================================================
+# GrowthWeave - Docker Compose (Production-like Prototype)
+# Ready for future addition of Django, PostgreSQL, Redis & Celery services.
+# ==============================================================================
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: ${BUILD_TARGET:-production}
+      args:
+        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-GrowthWeave}
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api/v1}
+        NEXT_PUBLIC_USE_MOCK_DATA: ${NEXT_PUBLIC_USE_MOCK_DATA:-true}
+        NEXT_PUBLIC_APP_ENV: ${NEXT_PUBLIC_APP_ENV:-production}
+    container_name: aajori-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-GrowthWeave}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api/v1}
+      NEXT_PUBLIC_USE_MOCK_DATA: ${NEXT_PUBLIC_USE_MOCK_DATA:-true}
+    expose:
+      - "3000"
+    networks:
+      - aajori-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: aajori-nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - nginx-logs:/var/log/nginx
+    depends_on:
+      frontend:
+        condition: service_healthy
+    networks:
+      - aajori-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+# Future backend services placeholder (uncomment when Django backend is ready):
+#   backend:
+#     build: ./backend
+#     depends_on: [db, redis]
+#     networks: [aajori-network]
+#   db:
+#     image: postgres:16-alpine
+#     volumes: [postgres-data:/var/lib/postgresql/data]
+#     networks: [aajori-network]
+#   redis:
+#     image: redis:7-alpine
+#     volumes: [redis-data:/data]
+#     networks: [aajori-network]
+#   celery:
+#     build: ./backend
+#     command: celery -A config worker -l info
+#     depends_on: [backend, redis]
+#     networks: [aajori-network]
+
+networks:
+  aajori-network:
+    name: aajori-network
+    driver: bridge
+
+volumes:
+  nginx-logs:
+    name: aajori-nginx-logs
+  # postgres-data:
+  # redis-data:
